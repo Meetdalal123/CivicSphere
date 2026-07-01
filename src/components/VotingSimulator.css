@@ -1,0 +1,948 @@
+/* ===== Interactive Polling Booth Simulator Styles ===== */
+
+.simulator-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  background: rgba(13, 17, 28, 0.75);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255,255,255,0.05);
+  text-align: left;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sim-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.5px;
+}
+
+.sim-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.mock-booth-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.booth-active-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Success Screen */
+.vote-success-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem 2rem;
+  width: 100%;
+  border-radius: 16px;
+  background: rgba(20, 26, 42, 0.5);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.05);
+  animation: fadeIn 0.4s ease;
+}
+
+.success-icon {
+  font-size: 3rem;
+  width: 75px;
+  height: 75px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+.vote-success-screen h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 1rem 0;
+}
+
+.success-explanation {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+/* Ballot Paper Containers (General) */
+.ballot-paper-container {
+  width: 100%;
+  max-width: 580px;
+  background: #ffffff;
+  color: #1a202c;
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  border: 3px double #cbd5e0;
+  animation: slideUp 0.3s ease;
+}
+
+.ballot-paper-header {
+  border-bottom: 2px solid #1a202c;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.ballot-paper-header h4 {
+  margin: 0 0 0.5rem 0;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ballot-paper-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4a5568;
+}
+
+/* 1. INDIA EVM VVPAT STYLE */
+.india-evm-simulator {
+  width: 100%;
+}
+
+.evm-booth {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .evm-booth {
+    grid-template-columns: 1fr;
+  }
+}
+
+.evm-ballot-box {
+  background: #cbd5e1;
+  border: 4px solid #94a3b8;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #0f172a;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.evm-header-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #64748b;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.brand-evm {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.power-indicator {
+  font-size: 0.7rem;
+  background: #ef4444;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: white;
+}
+
+.power-indicator.active {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.evm-candidates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.evm-row {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #94a3b8;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  gap: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.evm-row.selected {
+  background: #f1f5f9;
+}
+
+.evm-num {
+  font-weight: 800;
+  font-size: 0.9rem;
+  width: 20px;
+}
+
+.evm-symbol {
+  font-size: 1.4rem;
+  width: 35px;
+  text-align: center;
+}
+
+.evm-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.evm-trigger-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.evm-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.evm-light.active {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444;
+}
+
+.evm-blue-btn {
+  width: 32px;
+  height: 20px;
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.evm-blue-btn:active {
+  background: #1d4ed8;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* VVPAT Printer Unit */
+.vvpat-unit {
+  background: #475569;
+  border: 4px solid #334155;
+  border-radius: 8px;
+  padding: 1.2rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vvpat-header {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.vvpat-display {
+  width: 100%;
+  aspect-ratio: 1.1;
+  background: #0f172a;
+  border: 8px solid #1e293b;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vvpat-window {
+  width: 90%;
+  height: 90%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-slip {
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+.vvpat-slip {
+  width: 80%;
+  height: 70%;
+  background: #fcfcfc;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0.8rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  position: absolute;
+  top: -100%;
+  animation: slipSlideDown 1.5s forwards cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.vvpat-slip.fall {
+  animation: slipFallAway 1.2s forwards cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+.slip-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: space-between;
+  border: 1px dashed #94a3b8;
+  padding: 0.4rem;
+}
+
+.slip-symbol {
+  font-size: 2rem;
+}
+
+.slip-name {
+  font-weight: 900;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.slip-serial {
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.vvpat-info {
+  font-size: 0.75rem;
+  text-align: center;
+  color: #cbd5e1;
+  margin-top: 1rem;
+}
+
+/* 2. US BALLOT SCANNER STYLES */
+.us-bubble-simulator .ballot-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.bubble-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bubble-label input[type="radio"] {
+  display: none;
+}
+
+.custom-bubble {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #1a202c;
+  display: inline-block;
+  position: relative;
+}
+
+.bubble-label input[type="radio"]:checked + .custom-bubble::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  background: #1a202c;
+  border-radius: 50%;
+}
+
+.write-in-input {
+  border: none;
+  border-bottom: 2px dashed #4a5568;
+  padding: 2px 8px;
+  outline: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 200px;
+  background: transparent;
+  color: #1a202c; /* Ensure text is visible on white paper */
+}
+
+.scanner-feed {
+  margin-top: 2rem;
+  position: relative;
+  text-align: center;
+}
+
+.laser-beam {
+  height: 3px;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  width: 100%;
+  position: absolute;
+  top: -10px;
+  left: 0;
+  animation: laserSweep 1.2s infinite ease-in-out;
+}
+
+/* 3. UK/CANADA PAPER CROSS */
+.fptp-parties-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.fptp-paper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #1a202c;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #1a202c;
+}
+
+.fptp-paper-row:hover {
+  background: #f7fafc;
+}
+
+.fptp-paper-row.marked {
+  background: #edf2f7;
+}
+
+.candidate-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.candidate-details strong {
+  font-size: 1rem;
+}
+
+.candidate-details span {
+  font-size: 0.75rem;
+  color: #4a5568;
+}
+
+.box-for-x {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #1a202c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+  font-family: Arial, sans-serif;
+  color: #1a202c;
+}
+
+/* 4. AUSTRALIA PREFERENTIAL */
+.preferential-ballot {
+  border-color: #48bb78;
+}
+
+.preferential-candidates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: #1a202c;
+}
+
+.pref-box-input {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #1a202c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pref-select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-align: center;
+  outline: none;
+  cursor: pointer;
+  background: white;
+  padding-left: 8px;
+  color: #1a202c; /* Ensure selection numbers are dark */
+}
+
+.pref-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* 5. FRANCE ENVELOPE STYLES */
+.fr-envelope-simulator {
+  width: 100%;
+}
+
+.envelope-booth {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .envelope-booth {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bulletins-shelf {
+  padding: 1.5rem;
+}
+
+.bulletins-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.bulletin-card {
+  padding: 1.2rem 0.8rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.bulletin-card:hover {
+  transform: translateY(-2px);
+  background: #f1f5f9;
+}
+
+.bulletin-card.active {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+}
+
+.envelope-interaction {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+
+.envelope-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.blue-envelope {
+  width: 160px;
+  height: 100px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid #2563eb;
+  animation: pulseEnvelope 1.5s infinite;
+}
+
+.ballot-box-target {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* 6. BRAZIL URNA ELETRONICA */
+.br-urna-simulator {
+  width: 100%;
+  max-width: 600px;
+}
+
+.urna-device {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+  background: #d1d5db;
+  border: 6px solid #9ca3af;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: #111827;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 600px) {
+  .urna-device {
+    grid-template-columns: 1fr;
+  }
+}
+
+.urna-screen {
+  background: #f3f4f6;
+  border: 8px solid #374151;
+  border-radius: 4px;
+  padding: 0.8rem;
+  aspect-ratio: 1.3;
+  display: flex;
+  flex-direction: column;
+  color: #111827; /* Explicitly dark text on light gray screen */
+}
+
+.screen-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.screen-hdr {
+  font-size: 0.65rem;
+  font-weight: 800;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 2px;
+  color: #4b5563;
+}
+
+.screen-branco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.screen-branco h4 {
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.screen-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.field-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.field-val {
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 2px 10px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.cand-info-screen {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.screen-footer {
+  font-size: 0.55rem;
+  color: #6b7280;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keypad */
+.urna-keypad {
+  background: #111827;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.num-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.key-btn {
+  background: #374151;
+  color: white;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  aspect-ratio: 1.3;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.key-btn:active {
+  background: #1f2937;
+}
+
+.action-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.action-btn {
+  border: none;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.8rem 0;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  text-transform: uppercase;
+}
+
+.branco-btn {
+  background: #ffffff;
+  color: #111827;
+}
+
+.corrige-btn {
+  background: #f97316;
+  color: white;
+}
+
+.confirma-btn {
+  background: #22c55e;
+  color: white;
+  font-size: 0.65rem;
+  transform: scaleY(1.1);
+}
+
+/* Button overrides inside white paper ballots to prevent hidden white text */
+.ballot-paper-container .btn-primary {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid #111827 !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15) !important;
+}
+
+.ballot-paper-container .btn-primary:hover {
+  background: #1f2937 !important;
+  border-color: #1f2937 !important;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+.ballot-paper-container .btn-secondary {
+  background: #f3f4f6 !important;
+  color: #1f2937 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+}
+
+.ballot-paper-container .btn-secondary:hover {
+  background: #e5e7eb !important;
+  border-color: #94a3b8 !important;
+  transform: translateY(-1px);
+}
+
+/* 7. GERMAN MMP DUAL COLUMN */
+.dual-mmp-ballot {
+  max-width: 750px;
+}
+
+.mmp-columns-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  border-top: 1px solid #1a202c;
+  padding-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .mmp-columns-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.mmp-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.column-left {
+  border-right: 1px dashed #cbd5e0;
+  padding-right: 1rem;
+}
+
+@media (max-width: 600px) {
+  .column-left {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px dashed #cbd5e0;
+    padding-bottom: 1rem;
+  }
+}
+
+.mmp-col h5 {
+  font-weight: 900;
+  margin: 0 0 0.5rem 0;
+}
+
+.col-instruction {
+  font-size: 0.75rem;
+  color: #4a5568;
+  margin-bottom: 1rem;
+}
+
+.mmp-vote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mmp-row-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #1a202c;
+}
+
+.mmp-row-label input[type="radio"] {
+  display: none;
+}
+
+.custom-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #1a202c;
+  display: inline-block;
+  position: relative;
+}
+
+.mmp-row-label input[type="radio"]:checked + .custom-circle::after {
+  content: 'X';
+  position: absolute;
+  top: -1px;
+  left: 3px;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.submit-ballot-btn {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* Animations */
+@keyframes slipSlideDown {
+  0% { top: -100%; }
+  100% { top: 15%; }
+}
+
+@keyframes slipFallAway {
+  0% { top: 15%; transform: scale(1); opacity: 1; }
+  100% { top: 110%; transform: scale(0.9) rotate(5deg); opacity: 0; }
+}
+
+@keyframes laserSweep {
+  0% { top: -10px; }
+  50% { top: 100%; }
+  100% { top: -10px; }
+}
+
+@keyframes pulseEnvelope {
+  0% { transform: scale(1); box-shadow: 0 10px 15px rgba(0,0,0,0.3); }
+  50% { transform: scale(1.03); box-shadow: 0 12px 20px rgba(59, 130, 246, 0.4); }
+  100% { transform: scale(1); box-shadow: 0 10px 15px rgba(0,0,0,0.3); }
+}
+
+@keyframes blinkText {
+  50% { opacity: 0; }
+}
+
+.blink-txt {
+  animation: blinkText 1s infinite;
+}
+

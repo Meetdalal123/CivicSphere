@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com; connect-src 'self' https://restcountries.com https://generativelanguage.googleapis.com ws: wss:;">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivicSphere | Global Democracy</title>
+    <meta name="description" content="CivicSphere is an immersive, premium educational portal built to demystify global democratic systems. Explore electoral pipelines of over 60 countries, interact with simulated polling booths, and inspect historical election tallies." />
+    <link rel="canonical" href="https://civicsphere.pages.dev/" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://civicsphere.pages.dev/" />
+    <meta property="og:title" content="CivicSphere | Global Democracy" />
+    <meta property="og:description" content="Explore electoral pipelines of over 60 countries and interact with simulated polling booths." />
+    <meta property="og:image" content="https://civicsphere.pages.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://civicsphere.pages.dev/" />
+    <meta property="twitter:title" content="CivicSphere | Global Democracy" />
+    <meta property="twitter:description" content="Explore electoral pipelines of over 60 countries and interact with simulated polling booths." />
+    <meta property="twitter:image" content="https://civicsphere.pages.dev/og-image.png" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+              outfit: ['Outfit', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                black: '#0b0d14',
+                slate: '#121420',
+                card: '#1a1d2e',
+                border: 'var(--brand-border, #2a2f4a)',
+                glow: 'var(--brand-glow, #00f2fe)',
+                accent: 'var(--brand-accent, #7f00ff)'
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
